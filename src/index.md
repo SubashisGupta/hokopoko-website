@@ -28,7 +28,7 @@ themes_title: Shop by theme
 try_title: Try one now
 try_text: One question from each age group. In the box, your child builds the picture first.
 quiz:
-  - tab: Age 4–6
+  - tab: Age 3–5
     clue: q-prints.jpg
     clue_alt: Three-toed footprints in the grass
     q: Look at these footprints. Count the toes. Who made them?

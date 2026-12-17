@@ -3,7 +3,7 @@ title: Tuku in Dinosaur Valley
 slug: dinosaurs
 order: 2
 sku: HP-PZ-02-DINO
-age: "4-6"
+age: "3-5"
 level: Look
 pieces: 48
 size: 29.7 × 21 cm

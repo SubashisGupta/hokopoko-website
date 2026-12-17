@@ -1,6 +1,6 @@
 ---
 title: Toy safety
-intro: Our puzzles are made for ages 4 and up. Here’s what that means at home.
+intro: Our puzzles are made for ages 3 and up. Here’s what that means at home.
 colour: l2
 ---
 ## Not for children under 3

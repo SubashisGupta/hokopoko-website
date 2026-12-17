@@ -21,7 +21,7 @@ collections:
       - { name: slug, label: Web address name (lowercase, hyphens), widget: string }
       - { name: order, label: Order in lists, widget: number }
       - { name: sku, label: Item code, widget: string }
-      - { name: age, label: Age group, widget: select, options: ["4-6", "6-8", "9-12", "adults"] }
+      - { name: age, label: Age group, widget: select, options: ["3-5", "6-8", "9-12", "adults"] }
       - { name: level, label: Level, widget: select, options: [Look, Link, Solve, Ponder] }
       - { name: pieces, label: Pieces, widget: number }
       - { name: size, label: Finished size, widget: string, default: "29.7 × 21 cm" }

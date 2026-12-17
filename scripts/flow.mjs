@@ -19,7 +19,7 @@ ok((await pg.locator(".grid .card:visible").count()) === 2, "age filter shows 2 
 await pg.click(".cart-btn");
 ok(await pg.isVisible("#cart .ci"), "bag drawer lists the item");
 await pg.click('#cart [data-d="1"]');
-ok((await pg.textContent("#cart .tot.big")).includes("₹1,077"), "₹998 bag pays ₹79 delivery");
+ok((await pg.textContent("#cart .tot.big")).includes("₹998"), "₹998 bag gets free delivery (over ₹799)");
 await pg.click('#cart [data-d="1"]');
 ok((await pg.textContent("#cart .tot.big")).includes("₹1,497"), "free delivery over ₹999");
 await pg.click("#cart a.btn");

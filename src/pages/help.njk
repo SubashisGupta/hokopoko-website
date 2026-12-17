@@ -1,0 +1,11 @@
+---
+title: Help and FAQs
+intro: Quick answers about the puzzles, orders and delivery.
+permalink: /help/
+---
+{%- for g in faqs %}
+<h2>{{ g.group }}</h2>
+<div class="faqs">{% for f in g.items %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
+{%- endfor %}
+<p>Still stuck? <a href="/contact/">Contact us</a>, we reply within one working day.</p>
+<script type="application/ld+json">{% set qa = [] %}{% for g in faqs %}{% for f in g.items %}{% set qa = (qa.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }), qa) %}{% endfor %}{% endfor %}{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa } | json | safe }}</script>

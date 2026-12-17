@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+---
+<section class="phead {{ colour or 'l1' }} slim"><div class="in narrow">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+  <h1>{{ title }}</h1>
+  {%- if intro %}<p class="lede">{{ intro }}</p>{% endif %}
+</div></section>
+<section class="band"><div class="in narrow prose">
+{{ content | safe }}
+{%- if updated %}<p class="small">Last updated {{ updated }}.</p>{% endif %}
+</div></section>

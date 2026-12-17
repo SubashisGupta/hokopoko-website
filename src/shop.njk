@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+title: All puzzles
+seo_title: Shop screen-free jigsaw puzzles for children
+description: Shop all six Hokopoko jigsaw puzzles for ages 4 to 12. Every picture hides its own answers. Free delivery over ₹999.
+permalink: /shop/
+---
+<section class="phead l1 slim"><div class="in">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+  <h1>All puzzles</h1>
+  <p class="lede">Six puzzles, six reasons to ask why. Pick by age, by what your child loves this month, or both.</p>
+</div></section>
+<section class="band"><div class="in">
+  <div class="filters" data-filters>
+    <div class="chips" role="group" aria-label="Filter by age" data-filter-group="age">
+      <button type="button" aria-pressed="true" data-f="">All ages</button>
+      {%- for a in collections.ages %}{% if not a.data.coming_soon %}<button type="button" aria-pressed="false" data-f="{{ a.data.slug }}">{{ a.data.title }}</button>{% endif %}{% endfor %}
+    </div>
+    <div class="chips" role="group" aria-label="Filter by theme" data-filter-group="theme">
+      <button type="button" aria-pressed="true" data-f="">All themes</button>
+      {%- for t in themes %}<button type="button" aria-pressed="false" data-f="{{ t.slug }}">{{ t.title }}</button>{% endfor %}
+    </div>
+    <label class="sort"><span>Sort</span><select id="sort" data-sort><option value="order">By age</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label>
+  </div>
+  <p class="count-line" data-countline aria-live="polite"></p>
+  <div class="grid" data-grid>{% for p in collections.puzzles %}{% include "partials/card.njk" %}{% endfor %}</div>
+  <p class="empty" data-empty hidden>No puzzles match both of those yet. Try another theme.</p>
+</div></section>
+<section class="band dark"><div class="in two center-v">
+  <div><h2>Grown-ups, your puzzles are coming</h2><p class="lede">More pieces, harder pictures, and the same habit of hiding the answers in plain sight.</p></div>
+  <div>{% set wl_name = "waitlist-adults" %}{% set wl_label = "Notify me" %}{% set wl_child = false %}{% include "partials/waitlist.njk" %}</div>
+</div></section>

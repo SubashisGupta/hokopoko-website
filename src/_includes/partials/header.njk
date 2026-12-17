@@ -1,0 +1,54 @@
+{%- from "partials/icons.njk" import icon -%}
+<header class="top">
+  <div class="top-in">
+    <button class="ib menu-btn" type="button" data-open="menu" aria-label="Open menu">{{ icon("menu") }}</button>
+    <a class="logo" href="/" aria-label="{{ site.name }} home"><img eleventy:ignore src="/assets/img/logo.svg" alt="{{ site.name }}" width="160" height="46"></a>
+    <nav class="mainnav" aria-label="Main">
+      <ul>
+      {%- for item in nav %}
+        <li>
+        {%- if item.children or item.themes %}
+          <details class="dd"><summary>{{ item.title }}</summary>
+            <ul>
+            {%- if item.themes %}
+              {%- for t in themes %}<li><a href="/theme/{{ t.slug }}/">{{ t.title }}</a></li>{% endfor %}
+              <li><a href="/shop/">Shop all puzzles</a></li>
+            {%- else %}
+              {%- for c in item.children %}<li><a href="{{ c.url }}">{{ c.title }}</a></li>{% endfor %}
+            {%- endif %}
+            </ul>
+          </details>
+        {%- else %}
+          <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}{% if item.badge %} <span class="pill">{{ item.badge }}</span>{% endif %}</a>
+        {%- endif %}
+        </li>
+      {%- endfor %}
+      </ul>
+    </nav>
+    <a class="btn sm shop-btn" href="/shop/">Shop puzzles</a>
+    <button class="ib cart-btn" type="button" data-open="cart" aria-label="Open bag">{{ icon("bag") }}<span class="count" data-count hidden>0</span></button>
+  </div>
+</header>
+
+<dialog class="drawer left" id="menu" aria-label="Menu">
+  <div class="dhead"><img eleventy:ignore src="/assets/img/logo.svg" alt="{{ site.name }}" width="130" height="37"><button class="ib" type="button" data-close aria-label="Close menu">{{ icon("close") }}</button></div>
+  <nav class="mnav" aria-label="Mobile">
+    <p class="mlabel">Shop by age</p>
+    <div class="agegrid">
+    {%- for a in collections.ages %}
+      <a class="agechip {{ a.data.colour }}" href="{{ a.url }}"><b>{{ a.data.title }}</b><span>{{ "Coming soon" if a.data.coming_soon else a.data.level }}</span></a>
+    {%- endfor %}
+    </div>
+    <p class="mlabel">Shop by theme</p>
+    <ul class="mlist">
+    {%- for t in themes %}<li><a href="/theme/{{ t.slug }}/">{{ t.title }}</a></li>{% endfor %}
+      <li><a href="/shop/"><b>Shop all puzzles</b></a></li>
+    </ul>
+    <ul class="mlist">
+      <li><a href="/tukubox/">TukuBox <span class="pill">Soon</span></a></li>
+      <li><a href="/our-story/">Our story</a></li>
+      <li><a href="/help/">Help and FAQs</a></li>
+      <li><a href="/contact/">Contact us</a></li>
+    </ul>
+  </nav>
+</dialog>

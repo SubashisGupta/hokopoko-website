@@ -1,0 +1,146 @@
+---
+layout: layouts/base.njk
+bodyClass: home
+---
+{%- from "partials/icons.njk" import icon -%}
+
+<section class="hero">
+  <div class="hero-art">{% img "hero.jpg", "Tuku steers a yellow submarine over a coral reef, a shipwreck and an octopus’s cave", "100vw", "", "eager" %}</div>
+  <svg class="notch" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 H250 C270,40 264,24 257,16 C239,-8 331,-8 313,16 C306,24 300,40 320,40 H1000 V60 H0Z" fill="#00857B"/></svg>
+  <div class="hero-text">
+    <div class="in hero-grid">
+      <div>
+        <p class="tagline">{{ site.tagline }}</p>
+        <h1>{{ hero.title }}</h1>
+        <p class="lede">{{ hero.text }}</p>
+        <div class="ctas"><a class="btn" href="/shop/">{{ hero.cta }}</a><a class="btn ghost light" href="#ages">{{ hero.cta2 }}</a></div>
+      </div>
+      <img eleventy:ignore class="hero-tuku" src="/assets/img/tuku.png" alt="Tuku the myna, winking" width="520" height="591">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ages">
+  <div class="in">
+    <div class="sh"><h2>{{ ages_title }}</h2><p>{{ ages_text }}</p></div>
+    <div class="ages">
+    {%- for a in collections.ages %}
+      <a class="age {{ a.data.colour }}" href="{{ a.url }}">
+        <span class="age-num">{{ a.data.title | replace("Age ", "") }}</span>
+        <span class="age-lvl">{{ "Coming soon" if a.data.coming_soon else a.data.level }}</span>
+        <span class="age-txt">{{ a.data.short }}</span>
+        {% img a.data.image, "", "(min-width: 900px) 280px, 45vw", "age-img" %}
+      </a>
+    {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band cream2" id="puzzles">
+  <div class="in">
+    <div class="sh row"><h2>{{ puzzles_title }}</h2>
+      <div class="chips" role="group" aria-label="Filter by age" data-filter-group="age">
+        <button type="button" aria-pressed="true" data-f="">All</button>
+        {%- for a in collections.ages %}{% if not a.data.coming_soon %}<button type="button" aria-pressed="false" data-f="{{ a.data.slug }}">{{ a.data.title }}</button>{% endif %}{% endfor %}
+      </div>
+    </div>
+    <div class="grid" data-grid>
+      {%- for p in collections.puzzles %}{% include "partials/card.njk" %}{% endfor %}
+    </div>
+    <p class="center"><a class="btn ghost" href="/shop/">See all puzzles {{ icon("arrow") }}</a></p>
+  </div>
+</section>
+
+<section class="band teal" id="why">
+  <div class="in">
+    <div class="sh"><h2>{{ pillars_title }}</h2></div>
+    <ul class="pillars">
+    {%- for pl in pillars %}<li>{{ icon(pl.icon) }}<h3>{{ pl.title }}</h3><p>{{ pl.text }}</p></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="grow">
+  <div class="in">
+    <div class="sh"><h2>It grows up with your child</h2><p>Look, then link, then solve. Same picture size, smaller pieces, cleverer questions.</p></div>
+    <ol class="steps">
+    {%- for a in collections.ages %}{% if not a.data.coming_soon %}
+      <li class="{{ a.data.colour }}">
+        <div class="st-h"><b>{{ a.data.level }}</b><span>{{ a.data.title }}</span></div>
+        <div class="st-p"><i style="--s:{{ [88,59,39][loop.index0] }}px"></i><span>{{ a.data.pieces }}</span></div>
+        <div class="st-d">{{ a.templateContent | safe }}<em>{{ a.data.example }}</em></div>
+      </li>
+    {%- endif %}{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="band yellow" id="themes">
+  <div class="in">
+    <div class="sh"><h2>{{ themes_title }}</h2></div>
+    <div class="themes">
+    {%- for t in themes %}
+      <a class="theme {{ t.colour }}" href="/theme/{{ t.slug }}/">{% img t.image, "", "(min-width: 900px) 240px, 45vw" %}<b>{{ t.title }}</b><span>{{ t.blurb }}</span></a>
+    {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="try">
+  <div class="in">
+    <div class="sh"><h2>{{ try_title }}</h2><p>{{ try_text }}</p></div>
+    <div class="quiz" data-quiz>
+      <div class="chips light" role="group" aria-label="Choose an age">
+      {%- for q in quiz %}<button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-qtab="{{ loop.index0 }}">{{ q.tab }}</button>{% endfor %}
+      </div>
+      {%- for q in quiz %}
+      <div class="qcard" data-qpanel="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+        {%- if q.clue %}{% img q.clue, q.clue_alt, "260px", "clue" %}{% endif %}
+        <h3>{{ q.q }}</h3>
+        <div class="ops">
+        {%- for o in q.options %}
+          <button type="button" class="op" data-say="{{ o.say }}" data-right="{{ 'y' if o.right else 'n' }}">{% if o.img %}{% img o.img, "", "200px" %}{% endif %}<span>{{ o.label }}</span></button>
+        {%- endfor %}
+        </div>
+        <p class="say" aria-live="polite">Have a guess. Nobody is keeping score.</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band tuku-tease" id="tukubox">
+  <div class="in tease">
+    <div>
+      <p class="eyebrow">{{ tukubox.eyebrow }}</p>
+      <h2>{{ tukubox.title }}</h2>
+      <p class="lede">{{ tukubox.text }}</p>
+      <ul class="names"><li>TukuBox</li><li>Tuku Buddies</li><li>Tuku Adventures</li></ul>
+      {% set wl_name = "tukubox-waitlist" %}{% set wl_label = tukubox.cta %}{% set wl_child = true %}{% include "partials/waitlist.njk" %}
+    </div>
+    {% include "partials/nest.njk" %}
+  </div>
+</section>
+
+<section class="band" id="founders">
+  <div class="in two">
+    <div>{% img "stack.jpg", "The six Hokopoko puzzle boxes in a stack", "(min-width: 800px) 45vw, 92vw", "rounded" %}</div>
+    <div>
+      <h2>{{ founders.title }}</h2>
+      <div class="prose">{{ founders.text | md | safe }}</div>
+      <a class="btn ghost" href="{{ founders.link }}">Read our story {{ icon("arrow") }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="band cream2" id="faq">
+  <div class="in narrow">
+    <h2>{{ faq_title }}</h2>
+    <div class="faqs">
+    {%- for g in faqs %}{% for f in g.items %}{% if f.home %}
+      <details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+    {%- endif %}{% endfor %}{% endfor %}
+    </div>
+    <p><a href="/help/">More questions and answers {{ icon("arrow") }}</a></p>
+  </div>
+</section>

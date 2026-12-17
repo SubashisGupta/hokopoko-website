@@ -1,0 +1,115 @@
+---
+layout: layouts/base.njk
+bodyClass: product
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set ageDoc = collections.ages | find("fileSlug", age) -%}
+{%- set ageLabel = "Age " ~ (age | replace("-", "–")) -%}
+<nav class="crumbs in" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop/">Puzzles</a> / <a href="/age/{{ age }}/">{{ ageLabel }}</a></nav>
+
+<section class="pdp in">
+  <div class="gallery" data-gallery>
+    <div class="slides" tabindex="0" aria-label="Product pictures">
+      <figure id="g-box">{% img images.box, "The " ~ title ~ " box", "(min-width: 900px) 55vw, 100vw", "", "eager" %}</figure>
+      <figure id="g-pic">{% img images.picture, "The finished " ~ title ~ " picture", "(min-width: 900px) 55vw, 100vw" %}</figure>
+      <figure id="g-tuku">{% img images.tuku, "Tuku, hiding in " ~ title, "(min-width: 900px) 55vw, 100vw" %}</figure>
+    </div>
+    <div class="thumbs">
+      <button type="button" data-go="g-box" aria-label="Show the box">{% img images.box, "", "90px" %}</button>
+      <button type="button" data-go="g-pic" aria-label="Show the finished picture">{% img images.picture, "", "90px" %}</button>
+      <button type="button" data-go="g-tuku" aria-label="Show Tuku in the picture">{% img images.tuku, "", "90px" %}</button>
+    </div>
+  </div>
+
+  <div class="pinfo">
+    <p class="meta"><a class="agepill" href="/age/{{ age }}/">{{ ageLabel }} · {{ level }}</a> {{ pieces }} pieces · {{ size }}</p>
+    <h1>{{ title }}</h1>
+    <p class="hl big">{{ headline }}</p>
+    <p class="price lg">{{ price | inr }}{% if mrp > price %} <s>{{ mrp | inr }}</s>{% endif %} <small>MRP inclusive of all taxes</small></p>
+    {%- if status == "sold_out" %}
+      <p class="stock out">Sold out for now.</p>
+      {% set wl_name = "restock-" ~ slug %}{% set wl_label = "Tell me when it’s back" %}{% set wl_child = false %}{% include "partials/waitlist.njk" %}
+    {%- else %}
+    <div class="addrow">
+      <div class="qty" data-qty><button type="button" data-step="-1" aria-label="One fewer">−</button><input id="qty-{{ slug }}" type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="Quantity"><button type="button" data-step="1" aria-label="One more">+</button></div>
+      <button class="btn grow" type="button" data-add="{{ slug }}" data-qty-from="qty-{{ slug }}">{{ "Pre-order" if status == "preorder" else "Add to bag" }}</button>
+    </div>
+    <button class="btn ghost full" type="button" data-buy="{{ slug }}" data-qty-from="qty-{{ slug }}">Buy now</button>
+    <p class="stock">{{ "Ships when stock arrives." if status == "preorder" else "In stock. Ships in " ~ site.shipping.dispatch_days ~ "." }} Free delivery over {{ site.shipping.free_over | inr }}.</p>
+    {%- endif %}
+
+    <div class="prose story">{{ content | safe }}</div>
+
+    <dl class="facts">
+      <div><dt>Look for</dt><dd>{{ look_for }}</dd></div>
+      <div><dt>Practises</dt><dd>{{ practises }}</dd></div>
+      <div><dt>In the box</dt><dd>{{ in_box }}</dd></div>
+      <div><dt>Then try</dt><dd>{{ then_try }}</dd></div>
+    </dl>
+    <p class="warn">{{ icon("shield") }} <span><b>Warning:</b> Not suitable for children under 3 years. Small parts. Choking hazard.</span></p>
+  </div>
+</section>
+
+<section class="band {{ colour }} pdp-more">
+  <div class="in two">
+    <div>
+      <h2>The thought behind it</h2>
+      <p class="lede">{{ thought }}</p>
+    </div>
+    <div class="qbox">
+      <h3>One of its five questions</h3>
+      <p class="q">{{ question }}</p>
+      <details><summary>See the answer</summary><p>{{ answer }}</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in narrow">
+    <h2>Details</h2>
+    <table class="spec">
+      <tr><th>Age</th><td>{{ ageLabel }} ({{ level }})</td></tr>
+      <tr><th>Pieces</th><td>{{ pieces }}</td></tr>
+      <tr><th>Finished size</th><td>{{ size }}</td></tr>
+      <tr><th>In the box</th><td>{{ in_box }}</td></tr>
+      <tr><th>MRP</th><td>{{ mrp | inr }} inclusive of all taxes</td></tr>
+      <tr><th>Item code</th><td>{{ sku }}</td></tr>
+      <tr><th>Marketed by</th><td>{{ site.company.legal_name }}, {{ site.company.city }}</td></tr>
+      <tr><th>Country of origin</th><td>{{ site.company.country_of_origin }}</td></tr>
+      <tr><th>Customer care</th><td>{{ site.company.email }}, {{ site.company.phone }}</td></tr>
+    </table>
+    <details class="plain"><summary>Delivery and returns</summary><p>Packed in {{ site.shipping.dispatch_days }} and delivered in {{ site.shipping.delivery_days }}. Free delivery on orders over {{ site.shipping.free_over | inr }}, otherwise {{ site.shipping.flat_fee | inr }}. Missing piece or damaged box? Tell us within 7 days and we’ll put it right. <a href="/returns/">Returns policy</a>.</p></details>
+  </div>
+</section>
+
+<section class="band cream2">
+  <div class="in">
+    <div class="sh"><h2>You might also like</h2></div>
+    <div class="grid">
+    {%- for p in collections.puzzles | related(slug, age) %}{% include "partials/card.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="stickybuy" data-sticky hidden>
+  <div><b>{{ title }}</b><span>{{ price | inr }}</span></div>
+  {%- if status != "sold_out" %}<button class="btn sm" type="button" data-add="{{ slug }}">Add to bag</button>{% endif %}
+</div>
+
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": title,
+  "sku": sku,
+  "description": summary,
+  "image": [("/assets/img/" ~ images.box) | absUrl(site.url), ("/assets/img/" ~ images.picture) | absUrl(site.url)],
+  "brand": { "@type": "Brand", "name": site.name },
+  "audience": { "@type": "PeopleAudience", "suggestedMinAge": age.split("-")[0] },
+  "offers": {
+    "@type": "Offer",
+    "price": price,
+    "priceCurrency": "INR",
+    "availability": ("https://schema.org/OutOfStock" if status == "sold_out" else ("https://schema.org/PreOrder" if status == "preorder" else "https://schema.org/InStock")),
+    "url": page.url | absUrl(site.url)
+  }
+} | json | safe }}</script>

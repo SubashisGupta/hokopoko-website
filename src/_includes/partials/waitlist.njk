@@ -1,0 +1,15 @@
+{#- Waitlist form. Set wl_name (form name) and wl_label (button) before including. -#}
+<form class="wl" name="{{ wl_name or 'tukubox-waitlist' }}" method="POST" data-form data-netlify="true" netlify-honeypot="company">
+  <input type="hidden" name="form-name" value="{{ wl_name or 'tukubox-waitlist' }}">
+  <p class="hp" hidden><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+  <div class="wl-row">
+    <label class="fl"><span>Your email</span><input id="{{ wl_name or 'wl' }}-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+    {%- if wl_child !== false %}
+    <label class="fl"><span>Child’s age <small>(optional)</small></span>
+      <select id="{{ wl_name or 'wl' }}-age" name="child_age"><option value="">Choose</option><option>Under 3</option><option>3–5</option><option>6–8</option><option>9–12</option><option>Older</option></select></label>
+    {%- endif %}
+    <button class="btn" type="submit">{{ wl_label or "Join the waitlist" }}</button>
+  </div>
+  <p class="fine">We’ll only write about Hokopoko launches. No spam, unsubscribe any time. See our <a href="/privacy/">privacy notice</a>.</p>
+  <p class="wl-done" role="status" aria-live="polite" hidden></p>
+</form>

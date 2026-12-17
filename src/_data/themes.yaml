@@ -1,0 +1,26 @@
+# Shop by theme. A puzzle joins a theme by listing the theme's slug under "themes:" in its own file.
+- slug: animals
+  title: Animals and nature
+  blurb: Farm babies, sea turtles and who makes breakfast.
+  image: tuku-farm.jpg
+  colour: yellow
+- slug: dinosaurs
+  title: Dinosaurs
+  blurb: Big feet, big names and a hatchling saying hello.
+  image: tuku-dino.jpg
+  colour: teal
+- slug: space-science
+  title: Space and science
+  blurb: Hot planets, glowing jellyfish and a wheel that turns itself.
+  image: tuku-space.jpg
+  colour: dark
+- slug: maps-world
+  title: Maps and the world
+  blurb: Oceans, wonders and what a flat map leaves out.
+  image: tuku-map.jpg
+  colour: yellow
+- slug: logic
+  title: Detective thinking
+  blurb: Useful clues, useless clues and one deliberate mistake.
+  image: tuku-tree.jpg
+  colour: teal

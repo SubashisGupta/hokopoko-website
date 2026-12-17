@@ -1,0 +1,73 @@
+# ─────────────────────────────────────────────────────────────
+#  Hokopoko site settings. Edit this file to change shop-wide
+#  details. Lines starting with # are notes and are ignored.
+# ─────────────────────────────────────────────────────────────
+
+name: Hokopoko
+url: https://www.hokopoko.in          # your live web address (placeholder)
+lang: en-IN
+tagline: Designed with passion. Built with experience.
+tagline_alternates:
+  - Made with heart. Built with know-how.
+  - Designed with love. Built to last a childhood.
+  - Built by curious grown-ups, for curious children.
+  - Designed with passion. Built with intellect.
+description: Screen-free jigsaw puzzles for curious children aged 4 to 12. Every picture hides its own answers, and a small myna called Tuku.
+
+company:
+  legal_name: India Radiant Ventures Private Limited
+  brand_line: Hokopoko by India Radiant Ventures Private Limited
+  city: Bengaluru
+  address: "Registered office address, Bengaluru, Karnataka, India"   # fill in
+  gstin: ""                     # fill in when ready, shown in the footer
+  cin: ""                       # fill in
+  email: hello@hokopoko.in      # placeholder
+  phone: "+91 00000 00000"      # placeholder
+  whatsapp: "910000000000"      # country code + number, no + or spaces
+  hours: Monday to Saturday, 10 am to 6 pm
+  grievance_officer: "Name to be added"   # required for Indian e-commerce sites
+  country_of_origin: India      # confirm with your factory
+
+# A thin bar at the very top of every page. Leave text empty to hide it.
+announcement:
+  text: Free delivery across India on orders over ₹999
+  link: /shop/
+
+# Shown only on the preview build so nobody mistakes sample numbers for real ones
+preview_notice: Preview. Prices, phone numbers and delivery fees are placeholders.
+
+shipping:
+  free_over: 999        # free delivery at or above this order value (₹)
+  flat_fee: 79          # otherwise this delivery fee (₹)
+  dispatch_days: 1–2 working days
+  delivery_days: 3–7 working days in most pin codes
+
+# How checkout works.
+#  demo      : nothing is charged, shows the confirmation page (for previews)
+#  whatsapp  : sends the order to your WhatsApp number; you share a payment link back
+#  razorpay  : real online payment (UPI, cards, netbanking) via the small functions in /netlify/functions
+checkout:
+  mode: demo
+  razorpay_key_id: ""          # public key only (rzp_live_...). Never put the secret here.
+  create_order_url: /.netlify/functions/create-order
+  verify_url: /.netlify/functions/verify-payment
+  cod: false                   # cash on delivery offered at checkout
+
+# Waitlist and newsletter sign-ups.
+#  netlify : free form handling when hosted on Netlify (submissions in your Netlify dashboard)
+#  url     : any form service URL that accepts a POST (for example a Google Apps Script or Formspree)
+forms:
+  provider: netlify
+  url: ""
+
+social:
+  instagram: https://www.instagram.com/
+  youtube: ""
+  facebook: ""
+
+# Privacy-friendly, cookie-free analytics. Leave empty for none.
+# Example: Cloudflare Web Analytics token, or a self-hosted Umami script URL + id
+analytics:
+  cloudflare_token: ""
+  umami_src: ""
+  umami_id: ""

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+{%- set pageTitle = (seo_title or title) ~ " | " ~ site.name if (title and page.url != "/") else site.name ~ ": screen-free puzzles for curious children" -%}
+{%- set pageDesc = description or summary or site.description -%}
+{%- set ogImage = og_image or "stack.jpg" -%}
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ pageTitle }}</title>
+<meta name="claude:search" content="Hokopoko online shop for screen-free children's jigsaw puzzles in India. Shoppers browse puzzles by age and theme, read the story behind each one, add them to a cart and check out, and join the waitlist for TukuBox. Bright illustrated shop in yellow and teal with a myna mascot.">
+<meta name="description" content="{{ pageDesc }}">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFDD36">
+<link rel="canonical" href="{{ page.url | absUrl(site.url) }}">
+<meta property="og:type" content="{{ 'product' if price else 'website' }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:image" content="{{ ('/assets/img/' ~ ogImage) | absUrl(site.url) }}">
+<meta property="og:url" content="{{ page.url | absUrl(site.url) }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icons/favicon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+{%- if noindex %}<meta name="robots" content="noindex">{% endif %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": site.name,
+  "legalName": site.company.legal_name,
+  "url": site.url,
+  "logo": ("/assets/icons/icon-512.png" | absUrl(site.url)),
+  "email": site.company.email,
+  "address": { "@type": "PostalAddress", "addressLocality": site.company.city, "addressCountry": "IN" }
+} | json | safe }}</script>
+{% block head %}{% endblock %}
+{%- if site.analytics.cloudflare_token and not preview %}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"{{ site.analytics.cloudflare_token }}"}'></script>{% endif %}
+{%- if site.analytics.umami_src and not preview %}<script defer src="{{ site.analytics.umami_src }}" data-website-id="{{ site.analytics.umami_id }}"></script>{% endif %}
+</head>
+<body class="{{ bodyClass }}" data-root="/" data-preview="{{ 'true' if preview else 'false' }}">
+<a class="skip" href="#main">Skip to content</a>
+{%- if preview and site.preview_notice %}<p class="pnote">{{ site.preview_notice }}</p>{% endif %}
+{%- if site.announcement.text %}<p class="ann"><a href="{{ site.announcement.link }}">{{ site.announcement.text }}</a></p>{% endif %}
+{% include "partials/header.njk" %}
+<main id="main">
+{{ content | safe }}
+</main>
+{% include "partials/footer.njk" %}
+{% include "partials/cart.njk" %}
+<script type="application/json" id="catalog">{% set cat = [] %}{% for p in collections.puzzles %}{% set cat = (cat.push({ id: p.data.slug, sku: p.data.sku, title: p.data.title, price: p.data.price, mrp: p.data.mrp, age: p.data.age, pieces: p.data.pieces, status: p.data.status, url: p.url, img: "/assets/img/" ~ p.data.images.box }), cat) %}{% endfor %}{{ { products: cat, shipping: site.shipping, checkout: { mode: site.checkout.mode, key: site.checkout.razorpay_key_id, create: site.checkout.create_order_url, verify: site.checkout.verify_url, cod: site.checkout.cod }, forms: site.forms, whatsapp: site.company.whatsapp, name: site.name } | json | safe }}</script>
+<script src="/assets/js/app.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

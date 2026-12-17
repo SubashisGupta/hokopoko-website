@@ -1,0 +1,8 @@
+{%- from "partials/icons.njk" import icon -%}
+<dialog class="drawer right" id="cart" aria-label="Your bag">
+  <div class="dhead"><h2>Your bag</h2><button class="ib" type="button" data-close aria-label="Close bag">{{ icon("close") }}</button></div>
+  <div class="ship-meter" data-meter></div>
+  <div class="cart-items" data-items></div>
+  <div class="cart-foot" data-foot></div>
+</dialog>
+<div class="toast" role="status" aria-live="polite" data-toast></div>

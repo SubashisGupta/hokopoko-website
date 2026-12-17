@@ -1,0 +1,141 @@
+# Content editor settings. Open https://your-site/admin/ and sign in with GitHub.
+backend:
+  name: github
+  repo: SubashisGupta/hokopoko-website   # change if the repository has another name
+  branch: main
+media_folder: src/assets/img
+public_folder: /assets/img
+site_url: https://www.hokopoko.in
+locale: en
+
+collections:
+  - name: puzzles
+    label: Puzzles
+    label_singular: Puzzle
+    folder: src/puzzles
+    create: true
+    slug: "{{fields.slug}}"
+    sortable_fields: [order, title, price]
+    fields:
+      - { name: title, label: Name, widget: string }
+      - { name: slug, label: Web address name (lowercase, hyphens), widget: string }
+      - { name: order, label: Order in lists, widget: number }
+      - { name: sku, label: Item code, widget: string }
+      - { name: age, label: Age group, widget: select, options: ["4-6", "6-8", "9-12", "adults"] }
+      - { name: level, label: Level, widget: select, options: [Look, Link, Solve, Ponder] }
+      - { name: pieces, label: Pieces, widget: number }
+      - { name: size, label: Finished size, widget: string, default: "29.7 × 21 cm" }
+      - { name: price, label: Selling price (₹), widget: number }
+      - { name: mrp, label: MRP (₹, incl. taxes), widget: number }
+      - { name: status, label: Stock, widget: select, options: [in_stock, preorder, sold_out], default: in_stock }
+      - { name: badge, label: Badge (optional), widget: string, required: false }
+      - { name: themes, label: Themes, widget: select, multiple: true, options: [animals, dinosaurs, space-science, maps-world, logic] }
+      - { name: colour, label: Colour band, widget: select, options: [l1, l2, l3, l4], hint: "l1 yellow, l2 teal, l3 dark teal, l4 coral" }
+      - name: images
+        label: Pictures
+        widget: object
+        fields:
+          - { name: box, label: Box picture, widget: image }
+          - { name: picture, label: Finished puzzle picture, widget: image }
+          - { name: tuku, label: Close-up of Tuku, widget: image }
+      - { name: headline, label: Headline question, widget: string }
+      - { name: summary, label: Short summary (for search and sharing), widget: text }
+      - { name: look_for, label: Look for, widget: text }
+      - { name: practises, label: Practises, widget: text }
+      - { name: in_box, label: In the box, widget: text }
+      - { name: then_try, label: Then try, widget: text }
+      - { name: thought, label: The thought behind it, widget: text }
+      - { name: question, label: Sample question, widget: text }
+      - { name: answer, label: Sample answer, widget: text }
+      - { name: weight_g, label: Packed weight (g), widget: number, required: false }
+      - { name: hsn, label: HSN code, widget: string, required: false }
+      - { name: body, label: Story, widget: markdown }
+
+  - name: ages
+    label: Age groups
+    folder: src/ages
+    create: true
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: slug, label: Web address name, widget: string }
+      - { name: order, label: Order, widget: number }
+      - { name: level, label: Level, widget: string }
+      - { name: pieces, label: Piece size note, widget: string }
+      - { name: colour, label: Colour band, widget: select, options: [l1, l2, l3, l4] }
+      - { name: image, label: Picture, widget: image }
+      - { name: coming_soon, label: Coming soon, widget: boolean, required: false }
+      - { name: short, label: One line, widget: string }
+      - { name: example, label: Example question, widget: string }
+      - { name: seo_title, label: Search title, widget: string }
+      - { name: body, label: Description, widget: markdown }
+
+  - name: pages
+    label: Info pages
+    folder: src/pages
+    extension: md
+    create: true
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: intro, label: Intro line, widget: string, required: false }
+      - { name: updated, label: Last updated, widget: string, required: false }
+      - { name: body, label: Text, widget: markdown }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Shop settings (prices, delivery, contact, checkout)
+        file: src/_data/site.yaml
+        fields:
+          - { name: name, label: Shop name, widget: string }
+          - { name: url, label: Web address, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: description, label: Description, widget: text }
+          - name: announcement
+            label: Top bar
+            widget: object
+            fields: [{ name: text, label: Text, widget: string, required: false }, { name: link, label: Link, widget: string, required: false }]
+          - name: shipping
+            label: Delivery
+            widget: object
+            fields:
+              - { name: free_over, label: Free delivery from (₹), widget: number }
+              - { name: flat_fee, label: Delivery fee below that (₹), widget: number }
+              - { name: dispatch_days, label: Packing time, widget: string }
+              - { name: delivery_days, label: Delivery time, widget: string }
+          - name: checkout
+            label: Checkout
+            widget: object
+            fields:
+              - { name: mode, label: Mode, widget: select, options: [demo, whatsapp, razorpay] }
+              - { name: razorpay_key_id, label: Razorpay key id (public), widget: string, required: false }
+      - name: home
+        label: Home page
+        file: src/index.md
+        fields:
+          - name: hero
+            label: Hero
+            widget: object
+            fields: [{ name: title, widget: string }, { name: text, widget: text }, { name: cta, widget: string }, { name: cta2, widget: string }]
+          - name: tukubox
+            label: TukuBox teaser
+            widget: object
+            fields: [{ name: eyebrow, widget: string }, { name: title, widget: string }, { name: text, widget: text }, { name: cta, widget: string }]
+          - name: founders
+            label: Founders note
+            widget: object
+            fields: [{ name: title, widget: string }, { name: text, widget: markdown }, { name: link, widget: string }]
+      - name: faqs
+        label: FAQs
+        file: src/_data/faqs.yaml
+        fields:
+          - name: groups
+            label: Groups
+            widget: list
+            root: true
+            fields:
+              - { name: group, label: Group, widget: string }
+              - name: items
+                label: Questions
+                widget: list
+                fields: [{ name: q, label: Question, widget: string }, { name: a, label: Answer, widget: text }, { name: home, label: Show on home page, widget: boolean, required: false }]

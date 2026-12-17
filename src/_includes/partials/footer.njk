@@ -1,0 +1,29 @@
+{%- from "partials/icons.njk" import icon -%}
+<section class="trust" aria-label="Why shop with us">
+  <ul>
+    <li>{{ icon("truck") }}<b>Free delivery over {{ site.shipping.free_over | inr }}</b><span>Ships in {{ site.shipping.dispatch_days }}</span></li>
+    <li>{{ icon("noscreen") }}<b>Screen-free play</b><span>No app, login or battery</span></li>
+    <li>{{ icon("return") }}<b>Easy returns</b><span>Missing piece? We’ll send it</span></li>
+    <li>{{ icon("shield") }}<b>Secure payment</b><span>UPI, cards and netbanking</span></li>
+  </ul>
+</section>
+<footer class="foot">
+  <div class="in">
+    <div class="foot-brand">
+      <img eleventy:ignore src="/assets/img/logo.svg" alt="{{ site.name }}" width="170" height="49" loading="lazy">
+      <p class="tag">{{ site.tagline }}</p>
+      <h2>Hear about new puzzles first</h2>
+      {% set wl_name = "newsletter" %}{% set wl_label = "Sign me up" %}{% set wl_child = false %}{% include "partials/waitlist.njk" %}
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><h3>Shop</h3><ul>{% for a in collections.ages %}<li><a href="{{ a.url }}">{{ a.data.title }}</a></li>{% endfor %}<li><a href="/shop/">All puzzles</a></li><li><a href="/tukubox/">TukuBox (coming soon)</a></li></ul></div>
+      <div><h3>Themes</h3><ul>{% for t in themes %}<li><a href="/theme/{{ t.slug }}/">{{ t.title }}</a></li>{% endfor %}</ul></div>
+      <div><h3>Help</h3><ul><li><a href="/help/">FAQs</a></li><li><a href="/shipping/">Shipping</a></li><li><a href="/returns/">Returns and refunds</a></li><li><a href="/safety/">Toy safety</a></li><li><a href="/contact/">Contact us</a></li></ul></div>
+      <div><h3>Hokopoko</h3><ul><li><a href="/our-story/">Our story</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms of use</a></li>{% if site.social.instagram %}<li><a href="{{ site.social.instagram }}" rel="noopener">Instagram</a></li>{% endif %}</ul></div>
+    </nav>
+  </div>
+  <div class="in legal">
+    <p><b>Warning:</b> Not suitable for children under 3 years. Small parts. Choking hazard.</p>
+    <p>{{ site.company.brand_line }}, {{ site.company.city }}.{% if site.company.gstin %} GSTIN {{ site.company.gstin }}.{% endif %} Prices include all taxes. © {{ buildTime.slice(0,4) }}</p>
+  </div>
+</footer>

@@ -1,0 +1,25 @@
+{
+  "name": "hokopoko-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hokopoko shop: screen-free puzzles for curious children. Static site built with Eleventy, content in Markdown.",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "build:preview": "PREVIEW=1 eleventy --output=_preview",
+    "test:screens": "node scripts/screens.mjs"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^7.1.1",
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "js-yaml": "^5.6.0",
+    "playwright-core": "^1.66.0"
+  }
+}

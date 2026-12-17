@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+---
+{%- set list = collections.puzzles | byAge(slug) -%}
+<section class="phead {{ colour }}">
+  <div class="in phead-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop/">Puzzles</a></nav>
+      <h1>{{ title }}{% if not coming_soon %} · {{ level }}{% endif %}</h1>
+      <div class="lede">{{ content | safe }}</div>
+      <p><b>{{ pieces }}.</b> <em>{{ example }}</em></p>
+    </div>
+    {% img image, "", "(min-width: 800px) 360px, 80vw", "rounded" %}
+  </div>
+</section>
+<section class="band">
+  <div class="in">
+  {%- if list.length %}
+    <div class="grid">{% for p in list %}{% include "partials/card.njk" %}{% endfor %}</div>
+  {%- else %}
+    <div class="soon-box">
+      <h2>Coming soon</h2>
+      <p>Be the first to hear when puzzles for {{ title | lower }} launch.</p>
+      {% set wl_name = "waitlist-" ~ slug %}{% set wl_label = "Notify me" %}{% set wl_child = false %}{% include "partials/waitlist.njk" %}
+    </div>
+  {%- endif %}
+    <p class="center small">The ages are a guide, not a rule. If your child has done a lot of puzzles, go up one. If they’re just starting, go down one and let them win.</p>
+  </div>
+</section>
+<section class="band cream2"><div class="in"><div class="sh"><h2>Other ages</h2></div>
+  <div class="ages">{% for a in collections.ages %}{% if a.data.slug != slug %}<a class="age {{ a.data.colour }}" href="{{ a.url }}"><span class="age-num">{{ a.data.title | replace("Age ", "") }}</span><span class="age-lvl">{{ "Coming soon" if a.data.coming_soon else a.data.level }}</span><span class="age-txt">{{ a.data.short }}</span></a>{% endif %}{% endfor %}</div>
+</div></section>

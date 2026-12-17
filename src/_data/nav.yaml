@@ -1,0 +1,19 @@
+# Top menu. "children" makes a drop-down.
+- title: Shop by age
+  url: /shop/
+  children:
+    - { title: "Age 4–6 · Look", url: /age/4-6/ }
+    - { title: "Age 6–8 · Link", url: /age/6-8/ }
+    - { title: "Age 9–12 · Solve", url: /age/9-12/ }
+    - { title: "Grown-ups (coming soon)", url: /age/adults/ }
+    - { title: "Shop all puzzles", url: /shop/ }
+- title: Shop by theme
+  url: /shop/
+  themes: true
+- title: Our story
+  url: /our-story/
+- title: TukuBox
+  url: /tukubox/
+  badge: Soon
+- title: Help
+  url: /help/

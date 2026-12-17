@@ -1,0 +1,34 @@
+# Questions shown on the Help page. Those with "home: true" also show on the home page.
+- group: The puzzles
+  items:
+    - q: What is in the box?
+      a: One jigsaw puzzle (48, 108 or 252 pieces) and one quiz sheet. It has five questions on the front and the answers on the back. The box has a picture guide and Tuku’s story.
+      home: true
+    - q: How big is the finished puzzle?
+      a: 29.7 × 21 cm, about the size of a sheet of A4 paper. It fits on a small table, a tray or a corner of the floor.
+    - q: My child can’t read yet. Will this work?
+      a: Yes. The puzzles for ages 4 to 6 are meant to be shared. You read the question, and most of the choices are pictures.
+      home: true
+    - q: Which one should I start with?
+      a: Follow the child, not the syllabus. If it’s dinosaurs this month, start with dinosaurs. Each puzzle is complete by itself. The ages are a guide, not a rule. If your child has done a lot of puzzles, go up one.
+      home: true
+    - q: What happens after they’ve finished it once?
+      a: Try it without the picture guide. Race Tuku, can you find Tuku’s piece in under a minute? Or let your child make up a sixth question and quiz you.
+    - q: Do we need a phone or an app?
+      a: No. Nothing in the box needs a screen, a login or a battery.
+      home: true
+    - q: Is it safe for my toddler?
+      a: No. Our puzzles have small parts and are not suitable for children under 3 years. Please keep the pieces away from younger brothers and sisters.
+      home: true
+- group: Orders and delivery
+  items:
+    - q: How much is delivery?
+      a: Delivery is free across India on orders over ₹999. Below that we charge a flat ₹79.
+    - q: When will my order arrive?
+      a: We pack orders in 1–2 working days. Most pin codes receive them within 3–7 working days. You get a tracking link by SMS or email once it ships.
+    - q: How can I pay?
+      a: UPI (Google Pay, PhonePe, Paytm and others), debit and credit cards, and netbanking. Payments are handled by a secure, RBI-regulated payment partner. We never see your card details.
+    - q: A piece is missing or the box arrived damaged. What now?
+      a: We’re sorry! Write to us within 7 days of delivery with your order number and a photo. We’ll send the missing piece or a new puzzle, free.
+    - q: Do you deliver outside India?
+      a: Not yet. Tell us where you are on the contact page and we’ll let you know when we do.

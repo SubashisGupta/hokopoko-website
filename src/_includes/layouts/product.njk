@@ -74,7 +74,7 @@ bodyClass: product
       <tr><th>In the box</th><td>{{ in_box }}</td></tr>
       <tr><th>MRP</th><td>{{ mrp | inr }} inclusive of all taxes</td></tr>
       <tr><th>Item code</th><td>{{ sku }}</td></tr>
-      <tr><th>Marketed by</th><td>{{ site.company.legal_name }}, {{ site.company.city }}</td></tr>
+      <tr><th>Marketed by</th><td>{{ site.company.legal_name }}, {{ site.company.address }}</td></tr>
       <tr><th>Country of origin</th><td>{{ site.company.country_of_origin }}</td></tr>
       <tr><th>Customer care</th><td>{{ site.company.email }}, {{ site.company.phone }}</td></tr>
     </table>

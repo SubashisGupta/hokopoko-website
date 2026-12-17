@@ -9,7 +9,7 @@ level: Look
 pieces: 48
 size: 29.7 × 21 cm
 price: 499          # selling price in ₹ (placeholder)
-mrp: 499            # maximum retail price in ₹, inclusive of all taxes (placeholder)
+mrp: 499            # MRP in ₹, inclusive of all taxes (placeholder)
 status: in_stock    # in_stock, preorder or sold_out
 badge: New
 themes: [animals]

@@ -24,6 +24,7 @@
   </div>
   <div class="in legal">
     <p><b>Warning:</b> Not suitable for children under 3 years. Small parts. Choking hazard.</p>
-    <p>{{ site.company.brand_line }}, {{ site.company.city }}.{% if site.company.gstin %} GSTIN {{ site.company.gstin }}.{% endif %} Prices include all taxes. © {{ buildTime.slice(0,4) }}</p>
+    <p>{{ site.company.brand_line }}. Registered office: {{ site.company.address }}.{% if site.company.cin %} CIN {{ site.company.cin }}.{% endif %}{% if site.company.gstin %} GSTIN {{ site.company.gstin }}.{% endif %}</p>
+    <p>Prices include all taxes. © {{ buildTime.slice(0,4) }} {{ site.company.legal_name }}</p>
   </div>
 </footer>

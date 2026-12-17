@@ -7,8 +7,8 @@ age: "4-6"
 level: Look
 pieces: 48
 size: 29.7 × 21 cm
-price: 499
-mrp: 499
+price: 499          # selling price in ₹ (placeholder)
+mrp: 499            # MRP in ₹, inclusive of all taxes (placeholder)
 status: in_stock
 badge: New
 themes: [dinosaurs, animals]

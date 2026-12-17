@@ -16,11 +16,11 @@ description: Screen-free jigsaw puzzles for curious children aged 4 to 12. Every
 
 company:
   legal_name: India Radiant Ventures Private Limited
-  brand_line: Hokopoko by India Radiant Ventures Private Limited
+  brand_line: Hokopoko is a brand of India Radiant Ventures Private Limited (IRVEN)
   city: Bengaluru
-  address: "Registered office address, Bengaluru, Karnataka, India"   # fill in
+  address: "Flat No. 7083, Wing 7, Sobha Windsor, Whitefield, Bengaluru, Karnataka 560066, India"   # registered office
   gstin: ""                     # fill in when ready, shown in the footer
-  cin: ""                       # fill in
+  cin: U46901KA2026PTC217276
   email: hello@hokopoko.in      # placeholder
   phone: "+91 00000 00000"      # placeholder
   whatsapp: "910000000000"      # country code + number, no + or spaces

@@ -30,14 +30,14 @@ company:
 
 # A thin bar at the very top of every page. Leave text empty to hide it.
 announcement:
-  text: Free delivery across India on orders over ₹799
+  text: Free delivery across India on orders over ₹699
   link: /shop/
 
 # Shown only on the preview build so nobody mistakes sample numbers for real ones
 preview_notice: Preview. Prices, phone numbers and delivery fees are placeholders.
 
 shipping:
-  free_over: 799        # free delivery at or above this order value (₹)
+  free_over: 699        # free delivery at or above this order value (₹)
   flat_fee: 79          # otherwise this delivery fee (₹)
   dispatch_days: 1–2 working days
   delivery_days: 3–7 working days in most pin codes

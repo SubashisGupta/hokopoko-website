@@ -7,8 +7,8 @@ age: "9-12"
 level: Solve
 pieces: 252
 size: 29.7 × 21 cm
-price: 499          # selling price in ₹ (placeholder)
-mrp: 499            # MRP in ₹, inclusive of all taxes (placeholder)
+price: 399          # selling price in ₹ (placeholder)
+mrp: 399            # MRP in ₹, inclusive of all taxes (placeholder)
 status: in_stock
 badge: New
 themes: [logic, space-science]

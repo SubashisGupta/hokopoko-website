@@ -23,7 +23,7 @@
 - group: Orders and delivery
   items:
     - q: How much is delivery?
-      a: Delivery is free across India on orders over ₹799. Below that we charge a flat ₹79.
+      a: Delivery is free across India on orders over ₹699. Below that we charge a flat ₹79.
     - q: When will my order arrive?
       a: We pack orders in 1–2 working days. Most pin codes receive them within 3–7 working days. You get a tracking link by SMS or email once it ships.
     - q: How can I pay?

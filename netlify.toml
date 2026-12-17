@@ -19,8 +19,3 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-
-[[redirects]]
-  from = "/age/4-6/"
-  to = "/age/3-5/"
-  status = 301

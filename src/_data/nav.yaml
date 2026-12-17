@@ -2,7 +2,7 @@
 - title: Shop by age
   url: /shop/
   children:
-    - { title: "Age 3–5 · Look", url: /age/3-5/ }
+    - { title: "Age 4–6 · Look", url: /age/4-6/ }
     - { title: "Age 6–8 · Link", url: /age/6-8/ }
     - { title: "Age 9–12 · Solve", url: /age/9-12/ }
     - { title: "Grown-ups (coming soon)", url: /age/adults/ }

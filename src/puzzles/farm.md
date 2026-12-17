@@ -4,7 +4,7 @@ title: Tuku on the Farm
 slug: farm
 order: 1
 sku: HP-PZ-01-FARM
-age: "3-5"
+age: "4-6"
 level: Look
 pieces: 48
 size: 29.7 × 21 cm

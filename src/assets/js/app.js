@@ -111,13 +111,15 @@ $$("[data-qty]").forEach((q) => q.addEventListener("click", (e) => {
 }));
 
 /* ---------- filters (home and shop) ---------- */
+// Age 4+ shows every puzzle for 4 and up (6+ and 9+ too); 6+ shows 6+ and 9+; 9+ shows only 9+.
+const ageFits = (a, pick) => (/-plus$/.test(pick) ? /-plus$/.test(a) && parseInt(a) >= parseInt(pick) : a === pick);
 const grid = $("[data-grid]");
 if (grid) {
   const state = { age: "", theme: "" };
   const apply = () => {
     let n = 0;
     $$(".card", grid).forEach((c) => {
-      const ok = (!state.age || c.dataset.age === state.age) && (!state.theme || c.dataset.themes.split(" ").includes(state.theme));
+      const ok = (!state.age || ageFits(c.dataset.age, state.age)) && (!state.theme || c.dataset.themes.split(" ").includes(state.theme));
       c.hidden = !ok; if (ok) n++;
     });
     const cl = $("[data-countline]"); if (cl) cl.textContent = `${n} puzzle${n === 1 ? "" : "s"}`;

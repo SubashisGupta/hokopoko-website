@@ -34,7 +34,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
   // "4-plus" → "4+", "adults" stays as is
   eleventyConfig.addFilter("ageLabel", (a) => String(a || "").replace(/-plus$/, "+").replace("-", "–"));
-  eleventyConfig.addFilter("byAge", (list, age) => (list || []).filter((p) => p.data.age === age));
+  // "4-plus" includes every puzzle for 4 and up (so 6+ and 9+ too); "9-plus" only 9+. Other groups match exactly.
+  const ageFits = (puzzleAge, pick) => {
+    if (!/-plus$/.test(pick)) return puzzleAge === pick;
+    return /-plus$/.test(puzzleAge) && parseInt(puzzleAge) >= parseInt(pick);
+  };
+  eleventyConfig.addFilter("byAge", (list, age) => (list || []).filter((p) => ageFits(p.data.age, age)));
   eleventyConfig.addFilter("byTheme", (list, theme) => (list || []).filter((p) => (p.data.themes || []).includes(theme)));
   eleventyConfig.addFilter("bySlug", (list, slug) => (list || []).find((p) => p.data.slug === slug));
   eleventyConfig.addFilter("except", (list, slug) => (list || []).filter((p) => p.data.slug !== slug));
@@ -69,7 +74,7 @@ export default function (eleventyConfig) {
     sharpJpegOptions: { quality: 78, progressive: true },
     sharpWebpOptions: { quality: 76 },
     htmlOptions: { imgAttributes: { loading: "lazy", decoding: "async", sizes: "100vw" } },
-    filenameFormat: (id, src, width, format) => `${path.basename(src, path.extname(src))}-${width}.${format}`,
+    filenameFormat: (id, src, width, format) => `${path.basename(src, path.extname(src))}-${id.slice(0, 8)}-${width}.${format}`,
   });
   // {% img "farm.jpg", "alt text", "sizes", "class", "eager" %}
   eleventyConfig.addShortcode("img", (src, alt = "", sizes = "100vw", cls = "", loading = "lazy") => {

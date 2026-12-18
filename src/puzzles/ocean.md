@@ -15,8 +15,9 @@ badge: New
 themes: [animals, space-science]
 colour: l2
 images:
-  box: box-ocean.jpg
-  front: front-ocean.jpg
+  box: ocean-box-a.jpg
+  open: ocean-box-c.jpg
+  flat: ocean-box-d.jpg
   picture: ocean.jpg
   tuku: tuku-ocean.jpg
 headline: Why do some sea animals keep rushing to the top?

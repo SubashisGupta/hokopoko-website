@@ -16,8 +16,9 @@ badge: New
 themes: [animals]
 colour: l1
 images:
-  box: box-farm.jpg
-  front: front-farm.jpg
+  box: farm-box-a.jpg
+  open: farm-box-c.jpg
+  flat: farm-box-d.jpg
   picture: farm.jpg
   tuku: tuku-farm.jpg
 headline: Where does breakfast come from?

@@ -16,6 +16,7 @@ layout: layouts/base.njk
 <section class="band">
   <div class="in">
   {%- if list.length %}
+    {%- if list.length > 2 %}<p class="center">Here are the {{ title | replace("Age ", "") }} puzzles first, then the bigger ones to grow into.</p>{% endif %}
     <div class="grid">{% for p in list %}{% include "partials/card.njk" %}{% endfor %}</div>
   {%- else %}
     <div class="soon-box">

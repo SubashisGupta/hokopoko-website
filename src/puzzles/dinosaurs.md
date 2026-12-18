@@ -15,8 +15,9 @@ badge: New
 themes: [dinosaurs, animals]
 colour: l1
 images:
-  box: box-dino.jpg
-  front: front-dino.jpg
+  box: dino-box-a.jpg
+  open: dino-box-c.jpg
+  flat: dino-box-d.jpg
   picture: dino.jpg
   tuku: tuku-dino.jpg
 headline: Somebody has been walking here.

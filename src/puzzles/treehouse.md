@@ -15,8 +15,9 @@ badge: New
 themes: [logic, space-science]
 colour: l3
 images:
-  box: box-tree.jpg
-  front: front-tree.jpg
+  box: tree-box-a.jpg
+  open: tree-box-c.jpg
+  flat: tree-box-d.jpg
   picture: tree.jpg
   tuku: tuku-tree.jpg
 headline: Nobody is home. So what turns the big wheel?

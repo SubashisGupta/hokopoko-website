@@ -15,8 +15,9 @@ badge: New
 themes: [maps-world, logic]
 colour: l3
 images:
-  box: box-map.jpg
-  front: front-map.jpg
+  box: map-box-a.jpg
+  open: map-box-c.jpg
+  flat: map-box-d.jpg
   picture: map.jpg
   tuku: tuku-map.jpg
 headline: What happens when you flatten a round world?

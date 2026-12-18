@@ -15,8 +15,9 @@ badge: New
 themes: [space-science, logic]
 colour: l2
 images:
-  box: box-space.jpg
-  front: front-space.jpg
+  box: space-box-a.jpg
+  open: space-box-c.jpg
+  flat: space-box-d.jpg
   picture: space.jpg
   tuku: tuku-space.jpg
 headline: Is the closest planet the hottest?

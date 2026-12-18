@@ -5,7 +5,7 @@ seo_title: Our story and the thinking behind every puzzle
 intro: A scroll never finishes. A puzzle does. And your child is the one who finished it.
 colour: l1
 permalink: /our-story/
-og_image: box-ocean.jpg
+og_image: ocean-box-a.jpg
 ---
 We’re not here to tell you off about screens. We’re parents too. We know what a phone can do for you at 7 pm, with dinner on the stove.
 

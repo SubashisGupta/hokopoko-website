@@ -11,13 +11,15 @@ bodyClass: product
   <div class="gallery" data-gallery>
     <div class="slides" tabindex="0" aria-label="Product pictures">
       <figure id="g-box">{% img images.box, "The " ~ title ~ " box", "(min-width: 900px) 55vw, 100vw", "", "eager" %}</figure>
-      <figure id="g-front">{% img images.front, "The front of the " ~ title ~ " box", "(min-width: 900px) 55vw, 100vw" %}</figure>
+      <figure id="g-open">{% img images.open, "The " ~ title ~ " box with the finished puzzle", "(min-width: 900px) 55vw, 100vw" %}</figure>
+      <figure id="g-flat">{% img images.flat, "The " ~ title ~ " box lying flat", "(min-width: 900px) 55vw, 100vw" %}</figure>
       <figure id="g-pic">{% img images.picture, "The finished " ~ title ~ " picture", "(min-width: 900px) 55vw, 100vw" %}</figure>
       <figure id="g-tuku">{% img images.tuku, "Tuku, hiding in " ~ title, "(min-width: 900px) 55vw, 100vw" %}</figure>
     </div>
     <div class="thumbs">
       <button type="button" data-go="g-box" aria-label="Show the box">{% img images.box, "", "90px" %}</button>
-      <button type="button" data-go="g-front" aria-label="Show the front of the box">{% img images.front, "", "90px" %}</button>
+      <button type="button" data-go="g-open" aria-label="Show the box with the finished puzzle">{% img images.open, "", "90px" %}</button>
+      <button type="button" data-go="g-flat" aria-label="Show the box lying flat">{% img images.flat, "", "90px" %}</button>
       <button type="button" data-go="g-pic" aria-label="Show the finished picture">{% img images.picture, "", "90px" %}</button>
       <button type="button" data-go="g-tuku" aria-label="Show Tuku in the picture">{% img images.tuku, "", "90px" %}</button>
     </div>

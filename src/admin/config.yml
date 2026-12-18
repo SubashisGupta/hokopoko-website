@@ -37,7 +37,8 @@ collections:
         widget: object
         fields:
           - { name: box, label: Box picture, widget: image }
-          - { name: front, label: Front of the box, widget: image }
+          - { name: open, label: Box with the finished puzzle, widget: image }
+          - { name: flat, label: Box lying flat, widget: image }
           - { name: picture, label: Finished puzzle picture, widget: image }
           - { name: tuku, label: Close-up of Tuku, widget: image }
       - { name: headline, label: Headline question, widget: string }

@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/main.css?v={{ buildTime | urlencode }}">
 {%- if noindex %}<meta name="robots" content="noindex">{% endif %}
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org",
@@ -50,7 +50,7 @@
 {% include "partials/footer.njk" %}
 {% include "partials/cart.njk" %}
 <script type="application/json" id="catalog">{% set cat = [] %}{% for p in collections.puzzles %}{% set cat = (cat.push({ id: p.data.slug, sku: p.data.sku, title: p.data.title, price: p.data.price, mrp: p.data.mrp, age: p.data.age, pieces: p.data.pieces, status: p.data.status, url: p.url, img: "/assets/img/" ~ p.data.images.box }), cat) %}{% endfor %}{{ { products: cat, shipping: site.shipping, checkout: { mode: site.checkout.mode, key: site.checkout.razorpay_key_id, create: site.checkout.create_order_url, verify: site.checkout.verify_url, cod: site.checkout.cod }, forms: site.forms, whatsapp: site.company.whatsapp, name: site.name } | json | safe }}</script>
-<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/app.js?v={{ buildTime | urlencode }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

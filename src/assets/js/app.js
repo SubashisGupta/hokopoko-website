@@ -65,7 +65,7 @@ function meter() {
 function lines(compact) {
   return cart.map((i) => { const p = P[i.id]; return `<div class="ci">
     <img src="${esc(link(p.img))}" alt="" width="72" height="56" loading="lazy">
-    <div><b>${esc(p.title)}</b><small>Age ${esc(p.age.replace("-", "–"))} · ${p.pieces} pieces</small>
+    <div><b>${esc(p.title)}</b><small>Age ${esc(p.age.replace(/-plus$/, "+").replace("-", "–"))} · ${p.pieces} pieces</small>
       ${compact ? `<div>Qty ${i.qty}</div>` : `<div class="qty" data-line="${esc(i.id)}"><button type="button" data-d="-1" aria-label="One fewer">−</button><input type="number" inputmode="numeric" value="${i.qty}" min="0" max="20" aria-label="Quantity of ${esc(p.title)}"><button type="button" data-d="1" aria-label="One more">+</button></div>
       <button type="button" class="rm" data-rm="${esc(i.id)}">Remove</button>`}</div>
     <b>${inr(p.price * i.qty)}</b></div>`; }).join("");
@@ -132,7 +132,7 @@ if (grid) {
     const v = e.target.value, key = v === "order" ? "order" : "price";
     $$(".card", grid).sort((a, b) => (v === "high" ? -1 : 1) * (a.dataset[key] - b.dataset[key])).forEach((c) => grid.append(c));
   });
-  // a link like /shop/#age-6-8 or #theme-logic opens with that filter on
+  // a link like /shop/#age-6-plus or #theme-logic opens with that filter on
   const h = location.hash.match(/^#(age|theme)-([\w-]+)$/);
   if (h) $(`[data-filter-group="${h[1]}"] [data-f="${h[2]}"]`)?.click(); else apply();
 }

@@ -3,7 +3,7 @@
   <a class="card-img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% img p.data.images.box, "", "(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw" %}</a>
   {%- if p.data.badge %}<span class="badge">{{ p.data.badge }}</span>{% endif %}
   <div class="card-body">
-    <p class="meta"><span class="agepill">Age {{ p.data.age | replace("-", "–") }}</span> {{ p.data.pieces }} pieces</p>
+    <p class="meta"><span class="agepill">Age {{ p.data.age | ageLabel }}</span> {{ p.data.pieces }} pieces</p>
     <h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3>
     <p class="hl">{{ p.data.headline }}</p>
     <div class="buy">

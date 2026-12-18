@@ -62,12 +62,12 @@ bodyClass: home
 
 <section class="band" id="grow">
   <div class="in">
-    <div class="sh"><h2>It grows up with your child</h2><p>Look, then link, then solve. Same picture size, smaller pieces, cleverer questions.</p></div>
+    <div class="sh"><h2>It grows up with your child</h2><p>Look, then link, then solve. A bigger picture, more pieces and cleverer questions at every step.</p></div>
     <ol class="steps">
     {%- for a in collections.ages %}{% if not a.data.coming_soon %}
       <li class="{{ a.data.colour }}">
         <div class="st-h"><b>{{ a.data.level }}</b><span>{{ a.data.title }}</span></div>
-        <div class="st-p"><i style="--s:{{ [88,59,39][loop.index0] }}px"></i><span>{{ a.data.pieces }}</span></div>
+        <div class="st-p"><i class="{{ 'a3' if a.data.grid[0] > 10 else 'a4' }}" style="--cols:{{ a.data.grid[0] }};--rows:{{ a.data.grid[1] }}" aria-hidden="true"></i><span>{{ a.data.picture }}<br>{{ a.data.pieces }}</span></div>
         <div class="st-d">{{ a.templateContent | safe }}<em>{{ a.data.example }}</em></div>
       </li>
     {%- endif %}{% endfor %}

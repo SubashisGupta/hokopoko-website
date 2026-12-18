@@ -14,7 +14,7 @@ const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) process
 await pg.goto("http://localhost:4174" + start);
 await pg.click('.grid [data-add="farm"]');
 ok((await pg.textContent("[data-count]")) === "1", "add from home updates bag count");
-await pg.click("[data-filter-group] [data-f='9-12']");
+await pg.click("[data-filter-group] [data-f='9-plus']");
 ok((await pg.locator(".grid .card:visible").count()) === 2, "age filter shows 2 puzzles for 9–12");
 await pg.click(".cart-btn");
 ok(await pg.isVisible("#cart .ci"), "bag drawer lists the item");

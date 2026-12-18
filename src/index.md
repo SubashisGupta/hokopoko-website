@@ -8,7 +8,7 @@ hero:
   cta: Shop the six puzzles
   cta2: Find one by age
 ages_title: Shop by age
-ages_text: The finished picture is always about A4 size. The pieces get smaller and the questions get cleverer as your child grows.
+ages_text: Age 4+ puzzles make an A4 picture with 60 chunky pieces. From age 6+ the picture doubles to A3, with more pieces and cleverer questions.
 puzzles_title: Our first six puzzles
 pillars_title: More than a pretty picture, cut into pieces
 pillars:
@@ -28,7 +28,7 @@ themes_title: Shop by theme
 try_title: Try one now
 try_text: One question from each age group. In the box, your child builds the picture first.
 quiz:
-  - tab: Age 4–6
+  - tab: Age 4+
     clue: q-prints.jpg
     clue_alt: Three-toed footprints in the grass
     q: Look at these footprints. Count the toes. Who made them?
@@ -36,13 +36,13 @@ quiz:
       - { label: The turtle, img: q-turtle.jpg, say: "Nearly! Look at the feet again. How many toes can you count?" }
       - { label: The T. rex, img: q-trex.jpg, say: "Yes! Tyrannosaurus rex walked on three big toes. Birds have three toes in front too. Look at a pigeon today.", right: true }
       - { label: The Triceratops, img: q-trice.jpg, say: "Good guess, these are big feet too. But count the toes in the footprint. One, two, three." }
-  - tab: Age 6–8
+  - tab: Age 6+
     q: One of these animals must swim up to the top to breathe. Which one?
     options:
       - { label: Hammerhead shark, img: q-hammer.jpg, say: "Sharks stay below. They use gills to take oxygen from the water. Who here has lungs, like you?" }
       - { label: Green turtle, img: q-green.jpg, say: "Yes! Turtles have lungs, so they hold their breath under water. Now, why are the dolphins at the surface too?", right: true }
       - { label: Octopus, img: q-octo.jpg, say: "An octopus has gills, so it can stay down. It also has three hearts! Try another." }
-  - tab: Age 9–12
+  - tab: Age 9+
     q: You sail off the right edge of a world map. Where do you come out?
     options:
       - { label: Near Africa, say: "Look at what is drawn at the right edge, then at the left edge. Is the name of the ocean familiar?" }

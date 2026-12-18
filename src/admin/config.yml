@@ -21,10 +21,11 @@ collections:
       - { name: slug, label: Web address name (lowercase, hyphens), widget: string }
       - { name: order, label: Order in lists, widget: number }
       - { name: sku, label: Item code, widget: string }
-      - { name: age, label: Age group, widget: select, options: ["4-6", "6-8", "9-12", "adults"] }
+      - { name: age, label: Age group, widget: select, options: ["4-plus", "6-plus", "9-plus", "adults"] }
       - { name: level, label: Level, widget: select, options: [Look, Link, Solve, Ponder] }
+      - { name: tagline, label: Tagline from the box, widget: string, required: false }
       - { name: pieces, label: Pieces, widget: number }
-      - { name: size, label: Finished size, widget: string, default: "29.7 × 21 cm" }
+      - { name: size, label: Finished size, widget: string, default: "29.7 × 21 cm (A4)" }
       - { name: price, label: Selling price (₹), widget: number }
       - { name: mrp, label: MRP (₹, incl. taxes), widget: number }
       - { name: status, label: Stock, widget: select, options: [in_stock, preorder, sold_out], default: in_stock }
@@ -36,6 +37,7 @@ collections:
         widget: object
         fields:
           - { name: box, label: Box picture, widget: image }
+          - { name: front, label: Front of the box, widget: image }
           - { name: picture, label: Finished puzzle picture, widget: image }
           - { name: tuku, label: Close-up of Tuku, widget: image }
       - { name: headline, label: Headline question, widget: string }
@@ -61,6 +63,7 @@ collections:
       - { name: order, label: Order, widget: number }
       - { name: level, label: Level, widget: string }
       - { name: pieces, label: Piece size note, widget: string }
+      - { name: picture, label: Picture size note, widget: string, required: false }
       - { name: colour, label: Colour band, widget: select, options: [l1, l2, l3, l4] }
       - { name: image, label: Picture, widget: image }
       - { name: coming_soon, label: Coming soon, widget: boolean, required: false }

@@ -19,3 +19,20 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Old age-group addresses (before the 4+ / 6+ / 9+ boxes)
+[[redirects]]
+  from = "/age/4-6/*"
+  to = "/age/4-plus/"
+  status = 301
+
+[[redirects]]
+  from = "/age/6-8/*"
+  to = "/age/6-plus/"
+  status = 301
+
+[[redirects]]
+  from = "/age/9-12/*"
+  to = "/age/9-plus/"
+  status = 301
+

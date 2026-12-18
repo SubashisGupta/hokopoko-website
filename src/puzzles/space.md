@@ -3,10 +3,11 @@ title: Tuku in Space
 slug: space
 order: 4
 sku: HP-PZ-04-SPACE
-age: "6-8"
+age: "6-plus"
 level: Link
-pieces: 108
-size: 29.7 × 21 cm
+tagline: A solar system with one mistake
+pieces: 117
+size: 42 × 29.7 cm (A3)
 price: 399          # selling price in ₹ (placeholder)
 mrp: 399            # MRP in ₹, inclusive of all taxes (placeholder)
 status: in_stock
@@ -15,13 +16,14 @@ themes: [space-science, logic]
 colour: l2
 images:
   box: box-space.jpg
+  front: front-space.jpg
   picture: space.jpg
   tuku: tuku-space.jpg
 headline: Is the closest planet the hottest?
 summary: Fly with Tuku to check the planets, then catch the one thing Tuku put in the wrong place on purpose.
 look_for: Saptarishi, the seven stars, pointing to Dhruv Tara. A rover on grey, cratered ground. One thing that Tuku put in the wrong place, on purpose.
 practises: Planets and their order. Finding stars in the real night sky. Checking a guess before believing it.
-in_box: 108 puzzle pieces and 1 quiz sheet with five questions, answers on the back
+in_box: 117 puzzle pieces and 1 quiz sheet with five questions, answers on the back
 then_try: On a clear evening between April and June, look for Saptarishi together.
 thought: The obvious answer is wrong, and that is the point. A child who gets this one learns something bigger than a planet’s name, check a good guess before you believe it. We also left one deliberate mistake in the picture, because finding a grown-up’s mistake is the best fun there is.
 question: Mercury is the closest planet to the Sun. Which planet is the hottest?

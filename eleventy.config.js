@@ -32,6 +32,8 @@ export default function (eleventyConfig) {
     "₹" + Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 0 })
   );
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
+  // "4-plus" → "4+", "adults" stays as is
+  eleventyConfig.addFilter("ageLabel", (a) => String(a || "").replace(/-plus$/, "+").replace("-", "–"));
   eleventyConfig.addFilter("byAge", (list, age) => (list || []).filter((p) => p.data.age === age));
   eleventyConfig.addFilter("byTheme", (list, theme) => (list || []).filter((p) => (p.data.themes || []).includes(theme)));
   eleventyConfig.addFilter("bySlug", (list, slug) => (list || []).find((p) => p.data.slug === slug));

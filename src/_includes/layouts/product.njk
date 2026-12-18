@@ -4,18 +4,20 @@ bodyClass: product
 ---
 {%- from "partials/icons.njk" import icon -%}
 {%- set ageDoc = collections.ages | find("fileSlug", age) -%}
-{%- set ageLabel = "Age " ~ (age | replace("-", "–")) -%}
+{%- set ageLabel = "Age " ~ (age | ageLabel) -%}
 <nav class="crumbs in" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop/">Puzzles</a> / <a href="/age/{{ age }}/">{{ ageLabel }}</a></nav>
 
 <section class="pdp in">
   <div class="gallery" data-gallery>
     <div class="slides" tabindex="0" aria-label="Product pictures">
       <figure id="g-box">{% img images.box, "The " ~ title ~ " box", "(min-width: 900px) 55vw, 100vw", "", "eager" %}</figure>
+      <figure id="g-front">{% img images.front, "The front of the " ~ title ~ " box", "(min-width: 900px) 55vw, 100vw" %}</figure>
       <figure id="g-pic">{% img images.picture, "The finished " ~ title ~ " picture", "(min-width: 900px) 55vw, 100vw" %}</figure>
       <figure id="g-tuku">{% img images.tuku, "Tuku, hiding in " ~ title, "(min-width: 900px) 55vw, 100vw" %}</figure>
     </div>
     <div class="thumbs">
       <button type="button" data-go="g-box" aria-label="Show the box">{% img images.box, "", "90px" %}</button>
+      <button type="button" data-go="g-front" aria-label="Show the front of the box">{% img images.front, "", "90px" %}</button>
       <button type="button" data-go="g-pic" aria-label="Show the finished picture">{% img images.picture, "", "90px" %}</button>
       <button type="button" data-go="g-tuku" aria-label="Show Tuku in the picture">{% img images.tuku, "", "90px" %}</button>
     </div>
@@ -24,6 +26,7 @@ bodyClass: product
   <div class="pinfo">
     <p class="meta"><a class="agepill" href="/age/{{ age }}/">{{ ageLabel }} · {{ level }}</a> {{ pieces }} pieces · {{ size }}</p>
     <h1>{{ title }}</h1>
+    {%- if tagline %}<p class="tagline">{{ tagline }}</p>{% endif %}
     <p class="hl big">{{ headline }}</p>
     <p class="price lg">{{ price | inr }}{% if mrp > price %} <s>{{ mrp | inr }}</s>{% endif %} <small>MRP inclusive of all taxes</small></p>
     {%- if status == "sold_out" %}

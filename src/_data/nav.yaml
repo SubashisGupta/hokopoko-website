@@ -2,9 +2,9 @@
 - title: Shop by age
   url: /shop/
   children:
-    - { title: "Age 4–6 · Look", url: /age/4-6/ }
-    - { title: "Age 6–8 · Link", url: /age/6-8/ }
-    - { title: "Age 9–12 · Solve", url: /age/9-12/ }
+    - { title: "Age 4+ · Look", url: /age/4-plus/ }
+    - { title: "Age 6+ · Link", url: /age/6-plus/ }
+    - { title: "Age 9+ · Solve", url: /age/9-plus/ }
     - { title: "Grown-ups (coming soon)", url: /age/adults/ }
     - { title: "Shop all puzzles", url: /shop/ }
 - title: Shop by theme
